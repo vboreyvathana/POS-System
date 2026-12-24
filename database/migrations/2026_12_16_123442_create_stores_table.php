@@ -11,8 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // A store location. Each store belongs to one business (business_owners row).
         Schema::create('stores', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('owner_id')->constrained('business_owners');
+            $table->string('store_name');
+            $table->string('location_address');
+
+            // SG-2: stores are deactivated, never deleted (they have sales, staff, stock)
+            $table->string('status')->default('active'); // active | inactive
+
             $table->timestamps();
         });
     }

@@ -11,12 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // One row = one business (assumption A-1). Created when ROOT approves a registration request.
         Schema::create('business_owners', function (Blueprint $table) {
             $table->id();
             $table->string('full_name');
             $table->string('password_hash');
 
-            $table->foreignId('')->nullable()->constrained();
+            $table->foreignId('created_by_root_id')->nullable()->constrained('super_admins');
+            $table->foreignId('contact_id')->unique()->constrained('contact_infos');
+
+            // SG-2: business name and status
+            $table->string('business_name');
+            $table->string('status')->default('active')->index(); // active | suspended | deactivated
+
             $table->timestamps();
         });
     }
