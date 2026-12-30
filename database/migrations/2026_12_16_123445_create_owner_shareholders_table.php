@@ -11,8 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Links a business (owner) to a shareholder with a percentage.
+        // A shareholder can hold shares in several businesses (SG-4).
         Schema::create('owner_shareholders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('owner_id')->constrained('business_owners');
+            $table->foreignId('shareholder_id')->constrained('shareholders');
+            $table->decimal('ownership_percentage', 5, 2);   // 0.01 - 100.00
+            $table->timestamp('ownership_start_at');
+            $table->string('ownership_status')->default('active'); // active | ended
             $table->timestamps();
         });
     }
