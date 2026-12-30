@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('leave_requests', function (Blueprint $table) {
             $table->id();
+            $table->string('leave_id')->unique();
+
+            $table->foreignId('staff_id')
+                ->nullable()
+                ->unique()
+                ->constrained('staff', 'staff_id');
+
+            $table->string('leave_type');
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->string('reason');
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

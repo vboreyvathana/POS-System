@@ -16,7 +16,10 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('password_hash');
 
-            $table->foreignId('contact_id')->nullable()->constrained('contact_info', 'contact_id');
+            $table->foreignId('contact_id')
+                ->nullable()
+                ->unique()
+                ->constrained('contact_info', 'contact_id');
 
             $table->timestamps();
         });

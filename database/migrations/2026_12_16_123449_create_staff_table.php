@@ -13,6 +13,24 @@ return new class extends Migration
     {
         Schema::create('staff', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('store_id')
+                ->nullable()
+                ->unique()
+                ->constrained('stores', 'store_id');
+
+            $table->foreignId('role_id')
+                ->nullable()
+                ->unique()
+                ->constrained('roles', 'role_id');
+
+            $table->foreignId('contact_id')
+                ->nullable()
+                ->unique()
+                ->constrained('contact_info', 'contact_id');
+
+            $table->string('staff_name');
+            $table->decimal('pay_rate', 10, 2); 
             $table->timestamps();
         });
     }

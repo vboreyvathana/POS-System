@@ -17,8 +17,14 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('password_hash');
 
-            $table->foreignId('created_by_root_id')->nullable()->constrained('super_admins');
-            $table->foreignId('contact_id')->unique()->constrained('contact_infos');
+            $table->foreignId('created_by_root_id')
+                ->nullable()
+                ->unique()
+                ->constrained('super_admins', 'super_admin_id');
+            $table->foreignId('contact_id')
+                ->nullable()
+                ->unique()
+                ->constrained('contact_infos');
 
             // SG-2: business name and status
             $table->string('business_name');

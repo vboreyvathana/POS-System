@@ -18,6 +18,10 @@ return new class extends Migration
             $table->string('store_name');
             $table->string('location_address');
 
+            $table->foreignId('owner_id')
+                ->nullable()
+                ->unique()
+                ->constrained('business_owner', 'owner');
             // SG-2: stores are deactivated, never deleted (they have sales, staff, stock)
             $table->string('status')->default('active'); // active | inactive
 

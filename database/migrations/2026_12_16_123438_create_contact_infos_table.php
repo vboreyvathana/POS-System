@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contact_infos', function (Blueprint $table) {
             $table->id();
-            $table->string('phone_number');
+            $table->string('phone_number', 100);
             $table->string('email')->nullable()->unique();
             $table->timestamps();
         });

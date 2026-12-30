@@ -13,6 +13,22 @@ return new class extends Migration
     {
         Schema::create('attendance_records', function (Blueprint $table) {
             $table->id();
+            $table->string('attendance_id');
+
+            $table->foreignId('staff_id')
+                ->nullable()
+                ->unique()
+                ->constrained('staff', 'staff_id');
+                
+            $table->foreignId('store_id')
+                ->nullable()
+                ->unique()
+                ->constrained('stores', 'store_id');
+                
+
+            $table->timestamp('clock_in');
+            $table->timestamp('clock_out');
+
             $table->timestamps();
         });
     }

@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('monthly_reports', function (Blueprint $table) {
             $table->id();
+            $table->string('report_id')->unique();
+
+            $table->foreignId('store_id')
+                ->nullable()
+                ->unique()
+                ->constrained('stores', 'store_id');
+
+            $table->date('report_date');
+            $table->decimal('total_monthly_revenue', 10, 2)->default(0);
             $table->timestamps();
         });
     }

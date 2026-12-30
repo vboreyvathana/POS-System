@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->string('product_name');
+
+            $table->foreignId('owner_id')
+                ->nullable()
+                ->unique()
+                ->constrained('business_owner', 'owner');
+
+            $table->string('category');
             $table->timestamps();
         });
     }
@@ -25,3 +33,4 @@ return new class extends Migration
         Schema::dropIfExists('products');
     }
 };
+

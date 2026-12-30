@@ -13,6 +13,19 @@ return new class extends Migration
     {
         Schema::create('sale_items', function (Blueprint $table) {
             $table->id();
+            $table->string('sale_item_id')->unique();
+            $table->foreignId('sale_id')
+                ->nullable()
+                ->unique()
+                ->constrained('sales', 'sale_id');
+
+            $table->foreignId('inventory_id')
+                ->nullable()
+                ->unique()
+                ->constrained('inventory', 'inventory_id');
+
+            $table->integer('quantity')->default(0);
+            $table->decimal('unit_price', 10, 2)->default(0.0);
             $table->timestamps();
         });
     }

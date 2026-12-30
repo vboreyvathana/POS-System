@@ -13,6 +13,20 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('staff_id')
+            ->nullable()
+            ->unique()
+            ->constrained('staff', 'staff_id');
+            
+            $table->foreignId('store_id')
+            ->nullable()
+            ->unique()
+            ->constrained('stores', 'store_id');
+            
+
+            $table->decimal('total_amount', 10, 2);
+            $table->timestamp('sold_at');
             $table->timestamps();
         });
     }

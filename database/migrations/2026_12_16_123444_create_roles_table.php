@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
+            $table->string('role_name');
+
+            $table->foreignId('owner_id')
+                ->nullable()
+                ->unique()
+                ->constrained('business_owner', 'owner');
+
             $table->timestamps();
         });
     }

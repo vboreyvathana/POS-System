@@ -13,6 +13,22 @@ return new class extends Migration
     {
         Schema::create('shift_schedules', function (Blueprint $table) {
             $table->id();
+            $table->string('shift_id')->unique();
+
+            $table->foreignId('staff_id')
+                ->nullable()
+                ->unique()
+                ->constrained('staff', 'staff_id');
+                
+            $table->foreignId('store_id')
+                ->nullable()
+                ->unique()
+                ->constrained('stores', 'store_id');
+                
+
+            $table->timestamp('start_time');
+            $table->timestamp('end_time');
+
             $table->timestamps();
         });
     }
