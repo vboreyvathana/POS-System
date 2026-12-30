@@ -17,8 +17,7 @@ return new class extends Migration
 
             $table->foreignId('owner_id')
                 ->nullable()
-                ->unique()
-                ->constrained('business_owner', 'owner');
+                ->constrained('business_owners');
 
             $table->timestamps();
         });

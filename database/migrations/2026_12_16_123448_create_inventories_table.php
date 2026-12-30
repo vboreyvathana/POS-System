@@ -16,16 +16,15 @@ return new class extends Migration
 
             $table->foreignId('store_id')
                 ->nullable()
-                ->unique()
-                ->constrained('stores', 'store_id');
+                ->constrained('stores');
 
             $table->foreignId('product_id')
                 ->nullable()
-                ->unique()
-                ->constrained('products', 'product_id');
+                ->constrained('products');
 
             $table->integer('stock_quantity');
             $table->decimal('price', 10, 2);
+            $table->unique(['store_id', 'product_id']);
             $table->timestamps();
         });
     }

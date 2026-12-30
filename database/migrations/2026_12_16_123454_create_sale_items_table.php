@@ -16,13 +16,11 @@ return new class extends Migration
             $table->string('sale_item_id')->unique();
             $table->foreignId('sale_id')
                 ->nullable()
-                ->unique()
-                ->constrained('sales', 'sale_id');
+                ->constrained('sales');
 
             $table->foreignId('inventory_id')
                 ->nullable()
-                ->unique()
-                ->constrained('inventory', 'inventory_id');
+                ->constrained('inventories');
 
             $table->integer('quantity')->default(0);
             $table->decimal('unit_price', 10, 2)->default(0.0);

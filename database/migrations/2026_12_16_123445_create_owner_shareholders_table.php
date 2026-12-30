@@ -18,17 +18,16 @@ return new class extends Migration
 
             $table->foreignId('owner_id')
                 ->nullable()
-                ->unique()
-                ->constrained('business_owners', 'owner_id');
+                ->constrained('business_owners');
 
             $table->foreignId('shareholder_id')
                 ->nullable()
-                ->unique()
-                ->constrained('shareholders', 'shareholder_id');
+                ->constrained('shareholders');
             
             $table->decimal('ownership_percentage', 5, 2);   // 0.01 - 100.00
             $table->timestamp('ownership_start_at');
             $table->string('ownership_status')->default('active'); // active | ended
+            $table->unique(['owner_id', 'shareholder_id']);
             $table->timestamps();
         });
     }

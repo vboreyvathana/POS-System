@@ -17,10 +17,10 @@ return new class extends Migration
 
             $table->foreignId('store_id')
                 ->nullable()
-                ->unique()
-                ->constrained('stores', 'store_id');
+                ->constrained('stores');
                 
             $table->date('report_date');
+            $table->unique(['store_id', 'report_date']);
             $table->decimal('total_daily_revenue', 10, 2)->default(0);
             $table->timestamps();
         });

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('contact_id')
                 ->nullable()
                 ->unique()
-                ->constrained('contact_info', 'contact_id');
+                ->constrained('contact_infos');
 
             $table->timestamps();
         });

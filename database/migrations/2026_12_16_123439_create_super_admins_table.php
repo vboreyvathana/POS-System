@@ -18,12 +18,11 @@ return new class extends Migration
 
             $table->foreignId('platform_role_id')   
                 ->nullable()
-                ->unique()
-                ->constrained('platform_roles', 'platform_role_id');
+                ->constrained('platform_roles');
             $table->foreignId('contact_id')
                 ->nullable()
                 ->unique()
-                ->constrained('contact_info', 'contact_id');
+                ->constrained('contact_infos');
 
             $table->timestamps();
         });

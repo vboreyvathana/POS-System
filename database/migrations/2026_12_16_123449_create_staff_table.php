@@ -16,18 +16,16 @@ return new class extends Migration
 
             $table->foreignId('store_id')
                 ->nullable()
-                ->unique()
-                ->constrained('stores', 'store_id');
+                ->constrained('stores');
 
             $table->foreignId('role_id')
                 ->nullable()
-                ->unique()
-                ->constrained('roles', 'role_id');
+                ->constrained('roles');
 
             $table->foreignId('contact_id')
                 ->nullable()
                 ->unique()
-                ->constrained('contact_info', 'contact_id');
+                ->constrained('contact_infos');
 
             $table->string('staff_name');
             $table->decimal('pay_rate', 10, 2); 

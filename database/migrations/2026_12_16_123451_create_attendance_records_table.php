@@ -17,17 +17,15 @@ return new class extends Migration
 
             $table->foreignId('staff_id')
                 ->nullable()
-                ->unique()
-                ->constrained('staff', 'staff_id');
+                ->constrained('staff');
                 
             $table->foreignId('store_id')
                 ->nullable()
-                ->unique()
-                ->constrained('stores', 'store_id');
+                ->constrained('stores');
                 
 
             $table->timestamp('clock_in');
-            $table->timestamp('clock_out');
+            $table->timestamp('clock_out')->nullable(); // null = still clocked in
 
             $table->timestamps();
         });

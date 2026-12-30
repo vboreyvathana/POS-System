@@ -17,8 +17,7 @@ return new class extends Migration
 
             $table->foreignId('staff_id')
                 ->nullable()
-                ->unique()
-                ->constrained('staff', 'staff_id');
+                ->constrained('staff');
 
             $table->string('leave_type');
             $table->date('start_date');
